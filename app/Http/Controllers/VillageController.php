@@ -1,17 +1,28 @@
 <?php
 namespace App\Http\Controllers;
-use App\Models\{Card, House, Document, VillageSetting};
+use App\Models\{Card, House, Document, VillageSetting, HomeSection};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\{Hash, Storage};
 
 class VillageController extends Controller {
  public function index() {
+  return view('home', $this->homeData());
+ }
+ /** Beranda yang hanya menampilkan satu bagian, untuk cuplikan di panel admin. */
+ public function preview(string $section) {
+  $known = array_merge(['beranda','kontak'], HomeSection::REMOVABLE, HomeSection::where('is_custom',true)->pluck('key')->all());
+  abort_unless(in_array($section,$known,true) && !in_array($section,HomeSection::hiddenKeys(),true),404);
+  return response()->view('home', $this->homeData() + ['previewSection' => $section])->header('Cache-Control','private, no-store')->header('X-Robots-Tag','noindex, nofollow');
+ }
+ private function homeData(): array {
   $settings = VillageSetting::pluck('value','key');
   $cards = Card::orderBy('position')->orderBy('id')->get()->groupBy('category');
   // The landing page receives only totals, never household or document rows.
   $houseCount = House::count();
   $documentCount = Document::count();
-  return view('home', compact('settings','cards','houseCount','documentCount'));
+  $hiddenSections = HomeSection::hiddenKeys();
+  $customSections = HomeSection::custom()->where('is_hidden',false);
+  return compact('settings','cards','houseCount','documentCount','hiddenSections','customSections');
  }
  public function image(Card $card) {
   abort_unless($card->image_path && Storage::disk('public')->exists($card->image_path),404);

@@ -19,9 +19,15 @@ Route::middleware(SensitiveAccess::class)->group(function () {
 });
 Route::middleware(['auth', 'can:manage-village'])->prefix('admin')->name('admin.')->group(function () {
  Route::get('/', [AdminController::class, 'index'])->name('index');
+ Route::get('/pratinjau/{section}', [VillageController::class, 'preview'])->name('preview');
  Route::post('/pengaturan', [AdminController::class, 'settings'])->name('settings');
  Route::post('/kunci-akses/generate', [AdminController::class, 'generateAccessKey'])->middleware('throttle:10,1')->name('access-key.generate');
  Route::delete('/kunci-akses', [AdminController::class, 'deleteAccessKey'])->name('access-key.delete');
+ Route::post('/bagian', [AdminController::class, 'createSection'])->name('sections.create');
+ Route::put('/bagian/{key}', [AdminController::class, 'updateSection'])->name('sections.update');
+ Route::delete('/bagian/{key}', [AdminController::class, 'hideSection'])->name('sections.hide');
+ Route::post('/bagian/{key}/pulihkan', [AdminController::class, 'restoreSection'])->name('sections.restore');
+ Route::delete('/bagian/{key}/permanen', [AdminController::class, 'destroySection'])->name('sections.destroy');
  Route::post('/card', [AdminController::class, 'saveCard'])->name('cards.create');
  Route::put('/card/{card}', [AdminController::class, 'saveCard'])->name('cards.update');
  Route::delete('/card/{card}', [AdminController::class, 'deleteCard'])->name('cards.delete');

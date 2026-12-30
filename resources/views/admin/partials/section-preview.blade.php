@@ -1,0 +1,1 @@
+<div class="section-preview" aria-hidden="true"><iframe src="{{ route('admin.preview',$previewKey) }}" title="Cuplikan {{ $previewTitle }}" loading="lazy" tabindex="-1" sandbox="allow-same-origin" scrolling="no"></iframe></div>
