@@ -1,0 +1,205 @@
+[
+  {
+    "category": "profil",
+    "title": "Masa awal (perkiraan sebelum 1945)",
+    "body": "Permukiman tumbuh di sekitar kebun dan sumber air. Warga hidup dari berkebun dengan adat gotong royong khas Mandar.",
+    "image_url": null,
+    "position": 0
+  },
+  {
+    "category": "profil",
+    "title": "Sekitar 1960–1980",
+    "body": "Permukiman makin ramai dan terbagi ke dusun-dusun. Jalan setapak menghubungkan kebun, rumah, dan pasar.",
+    "image_url": null,
+    "position": 1
+  },
+  {
+    "category": "profil",
+    "title": "Sekitar 1980–2000",
+    "body": "Tanaman kakao meluas dan menjadi salah satu sumber penghasilan warga.",
+    "image_url": null,
+    "position": 2
+  },
+  {
+    "category": "profil",
+    "title": "Sekitar 2004–2014",
+    "body": "Sulawesi Barat terbentuk sebagai provinsi. Pelayanan dan pembangunan desa makin dekat dengan warga.",
+    "image_url": null,
+    "position": 3
+  },
+  {
+    "category": "profil",
+    "title": "2015 sampai sekarang",
+    "body": "Dana desa mendukung perbaikan sarana, pelayanan warga, dan kegiatan pemberdayaan.",
+    "image_url": null,
+    "position": 4
+  },
+  {
+    "category": "profil",
+    "title": "2026 dan seterusnya",
+    "body": "Informasi desa mulai tersedia secara daring agar mudah diakses warga.",
+    "image_url": null,
+    "position": 5
+  },
+  {
+    "category": "pemerintahan",
+    "title": "Sekretaris Desa",
+    "body": "Administrasi, surat-menyurat, dan koordinasi perangkat.",
+    "image_url": null,
+    "position": 2
+  },
+  {
+    "category": "pemerintahan",
+    "title": "Kaur dan Kasi",
+    "body": "Keuangan, perencanaan, pelayanan, kesejahteraan, dan pemerintahan.",
+    "image_url": null,
+    "position": 3
+  },
+  {
+    "category": "pemerintahan",
+    "title": "Kepala Dusun",
+    "body": "Melayani warga di tingkat dusun dan meneruskan laporan ke desa.",
+    "image_url": null,
+    "position": 4
+  },
+  {
+    "category": "layanan",
+    "title": "Surat keterangan domisili",
+    "body": "Fotokopi KTP dan Kartu Keluarga\nPengantar kepala dusun",
+    "image_url": null,
+    "position": 0
+  },
+  {
+    "category": "layanan",
+    "title": "Surat keterangan usaha",
+    "body": "Fotokopi KTP dan KK\nPengantar kepala dusun\nNama, jenis, dan lokasi usaha",
+    "image_url": null,
+    "position": 1
+  },
+  {
+    "category": "layanan",
+    "title": "Surat keterangan tidak mampu",
+    "body": "Fotokopi KTP dan KK\nPengantar kepala dusun\nKeterangan keperluan",
+    "image_url": null,
+    "position": 2
+  },
+  {
+    "category": "layanan",
+    "title": "Pengantar akta kelahiran",
+    "body": "Surat keterangan lahir\nKK dan KTP orang tua\nBuku nikah orang tua",
+    "image_url": null,
+    "position": 3
+  },
+  {
+    "category": "layanan",
+    "title": "Musyawarah",
+    "body": "Warga menyampaikan usulan",
+    "image_url": null,
+    "position": 4
+  },
+  {
+    "category": "layanan",
+    "title": "APB Desa",
+    "body": "Anggaran disepakati dan ditetapkan",
+    "image_url": null,
+    "position": 5
+  },
+  {
+    "category": "layanan",
+    "title": "Pelaksanaan",
+    "body": "Kegiatan dikerjakan dan diawasi",
+    "image_url": null,
+    "position": 6
+  },
+  {
+    "category": "layanan",
+    "title": "Pelaporan",
+    "body": "Realisasi diumumkan ke warga",
+    "image_url": null,
+    "position": 7
+  },
+  {
+    "category": "kesehatan",
+    "title": "Administrasi kesehatan",
+    "body": "Bawa dokumen ini saat berobat atau ke posyandu:\nKTP dan Kartu Keluarga\nKartu BPJS/KIS bila ada\nBuku KIA untuk ibu hamil dan balita",
+    "image_url": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=70",
+    "position": 0
+  },
+  {
+    "category": "kesehatan",
+    "title": "Isi Piringku",
+    "body": "Sekali makan, bagi piring menjadi dua:\nSeparuh: sayur (lebih banyak) dan buah\nSeparuh: makanan pokok (lebih banyak) dan lauk pauk\nMinum air putih dan cuci tangan pakai sabun",
+    "image_url": "https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=800&q=70",
+    "position": 1
+  },
+  {
+    "category": "kesehatan",
+    "title": "Panduan MPASI",
+    "body": "ASI saja sampai 6 bulan, lalu tambahkan MPASI dan teruskan ASI.\n6–8 bulan: lumat, 2–3 kali sehari\n9–11 bulan: cincang, 3–4 kali sehari\n12–23 bulan: makanan keluarga, 3–4 kali sehari\nSertakan protein hewani: ikan atau telur",
+    "image_url": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=70",
+    "position": 2
+  },
+  {
+    "category": "potensi",
+    "title": "Rawat tanaman",
+    "body": "Pangkas cabang yang terlalu rimbun\nPupuk secara teratur sesuai anjuran penyuluh\nJaga kebun tetap bersih",
+    "image_url": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=70",
+    "position": 0
+  },
+  {
+    "category": "potensi",
+    "title": "Panen dan cegah hama",
+    "body": "Panen buah matang secara rutin\nBuang dan timbun kulit serta buah sakit\nPeriksa buah untuk tanda serangan penggerek",
+    "image_url": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=70",
+    "position": 1
+  },
+  {
+    "category": "potensi",
+    "title": "Olah pascapanen",
+    "body": "Fermentasi biji sekitar 5 hari\nJemur sampai benar-benar kering\nSimpan di tempat kering dan bersih",
+    "image_url": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=800&q=70",
+    "position": 2
+  },
+  {
+    "category": "dokumentasi",
+    "title": "Penerimaan di kantor camat",
+    "body": "22 Desember 2026",
+    "image_url": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=70",
+    "position": 0
+  },
+  {
+    "category": "dokumentasi",
+    "title": "Observasi di kantor desa",
+    "body": "23 Desember 2026",
+    "image_url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=70",
+    "position": 1
+  },
+  {
+    "category": "dokumentasi",
+    "title": "Kunjungan ke kepala dusun",
+    "body": "24 Desember 2026",
+    "image_url": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=800&q=70",
+    "position": 2
+  },
+  {
+    "category": "dokumentasi",
+    "title": "Diskusi bersama Karang Taruna",
+    "body": "25 Desember 2026",
+    "image_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=70",
+    "position": 3
+  },
+  {
+    "category": "dokumentasi",
+    "title": "Konsultasi dengan sekretaris desa",
+    "body": "26 Desember 2026",
+    "image_url": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=70",
+    "position": 4
+  },
+  {
+    "category": "dokumentasi",
+    "title": "Persiapan seminar program kerja",
+    "body": "27 Desember 2026",
+    "image_url": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=70",
+    "position": 5
+  }
+]

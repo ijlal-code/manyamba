@@ -1,0 +1,3 @@
+@extends('layout') @section('title','Masuk — Desa Manyamba') @section('content')
+<section class="auth-section"><div class="auth-box"><p class="eyebrow"><span></span> AKSES PERANGKAT DESA</p><h1>Selamat datang kembali.</h1><p>Masuk dengan akun yang diberikan oleh admin desa.</p><form method="post" action="{{ route('login') }}" class="form-stack">@csrf<label>Email<input type="email" name="email" value="{{ old('email') }}" autocomplete="username" required></label><label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark" type="submit">Masuk</button></form><a class="text-link" href="{{ route('home') }}">← Kembali ke beranda</a></div></section>
+@endsection
