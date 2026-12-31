@@ -12,10 +12,11 @@ Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::get('/akses-terbatas', [AccessController::class, 'form'])->name('access.form');
 Route::post('/akses-terbatas', [AccessController::class, 'grant'])->middleware('throttle:5,1')->name('access.grant');
 Route::post('/akses-terbatas/tutup', [AccessController::class, 'leave'])->name('access.leave');
+// Alamat lama data rumah diarahkan ke tabel di beranda.
+Route::get('/data-rumah', fn() => redirect(route('home').'#nomor-rumah'))->name('houses.index');
 Route::middleware(SensitiveAccess::class)->group(function () {
- Route::get('/data-rumah', [VillageController::class, 'houses'])->name('houses.index');
  Route::get('/dokumen', [VillageController::class, 'documents'])->name('documents');
- Route::post('/dokumen/{document}/unduh', [VillageController::class, 'download'])->middleware('throttle:5,1')->name('documents.download');
+ Route::post('/dokumen/{document}/unduh', [VillageController::class, 'download'])->middleware('throttle:30,1')->name('documents.download');
 });
 Route::middleware(['auth', 'can:manage-village'])->prefix('admin')->name('admin.')->group(function () {
  Route::get('/', [AdminController::class, 'index'])->name('index');

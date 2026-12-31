@@ -13,7 +13,7 @@ class AccessController extends Controller {
   $request->session()->regenerate();
   $request->session()->put('data_access_version',$access->version);
   $request->session()->put('data_access_expires_at',$access->expires_at->timestamp);
-  return redirect()->intended(route('houses.index'));
+  return redirect()->intended(route('documents'));
  }
  public function leave(Request $request) {
   $request->session()->forget(['data_access_version','data_access_expires_at']);$request->session()->regenerate();

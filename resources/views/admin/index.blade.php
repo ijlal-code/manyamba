@@ -13,7 +13,7 @@
   'kesehatan'=>['Kesehatan & gizi','Informasi kesehatan untuk warga.',['kesehatan_heading'=>'Judul bagian','kesehatan_intro'=>'Pengantar bagian']],
   'potensi'=>['Potensi desa','Cerita tentang hasil dan potensi desa.',['potensi_heading'=>'Judul bagian','potensi_intro'=>'Pengantar bagian']],
   'dokumentasi'=>['Dokumentasi','Foto dan cerita kegiatan desa.',['dokumentasi_heading'=>'Judul bagian','dokumentasi_intro'=>'Pengantar bagian']],
-  'rumah'=>['Ringkasan data rumah','Judul ringkasan publik data rumah.',['rumah_heading'=>'Judul bagian']],
+  'rumah'=>['Ringkasan data rumah','Judul tabel data rumah di beranda.',['rumah_heading'=>'Judul bagian']],
   'dokumen'=>['Ringkasan dokumen','Judul ringkasan publik dokumen.',['dokumen_heading'=>'Judul bagian']],
   'kontak'=>['Kontak & kaki halaman','Alamat, kontak, dan catatan kaki.',['address'=>'Alamat','contact'=>'Informasi kontak','footer_note'=>'Catatan kaki']],
  ];
@@ -32,7 +32,7 @@
  <noscript><div class="error">Aktifkan JavaScript untuk membuka formulir tambah dan ubah.</div></noscript>
  @if($tab==='pengaturan')
  <div class="overview-grid">
-  <div class="admin-panel overview-card"><div><span class="micro-label">AKSES TERBATAS</span><h2>Kunci akses data</h2><p>Kunci bersama berlaku 30 menit sejak dibuat. Unduhan tetap memerlukan kunci dokumen.</p><p>Status: <strong id="access-status">{{ $accessKeyConfigured ? 'Aktif sampai '.$activeAccess->expires_at->format('d/m/Y H:i') : 'Tidak ada kunci aktif' }}</strong></p></div><div class="panel-actions"><button type="button" class="button button-dark" data-open-editor="edit-access">Buat kunci akses</button><form method="post" action="{{ route('admin.access-key.delete') }}" data-key-disable @if(!$accessKeyConfigured) hidden @endif onsubmit="return confirm('Nonaktifkan kunci akses bersama?')">@csrf @method('DELETE')<button class="danger" type="submit">Nonaktifkan</button></form></div></div>
+  <div class="admin-panel overview-card"><div><span class="micro-label">AKSES TERBATAS</span><h2>Kunci akses data</h2><p>Kunci bersama berlaku 30 menit sejak dibuat. Kunci ini membuka halaman dokumen, termasuk unduhan.</p><p>Status: <strong id="access-status">{{ $accessKeyConfigured ? 'Aktif sampai '.$activeAccess->expires_at->format('d/m/Y H:i') : 'Tidak ada kunci aktif' }}</strong></p></div><div class="panel-actions"><button type="button" class="button button-dark" data-open-editor="edit-access">Buat kunci akses</button><form method="post" action="{{ route('admin.access-key.delete') }}" data-key-disable @if(!$accessKeyConfigured) hidden @endif onsubmit="return confirm('Nonaktifkan kunci akses bersama?')">@csrf @method('DELETE')<button class="danger" type="submit">Nonaktifkan</button></form></div></div>
   <div class="admin-panel overview-card"><div><span class="micro-label">BERANDA DESA</span><h2>Informasi umum</h2><p>Pilih bagian beranda untuk mengubah teks dan foto. Gunakan pengaturan lengkap untuk data tambahan.</p></div><div class="panel-actions"><a class="button button-dark" href="{{ route('admin.index',['tab'=>'card']) }}">Pilih bagian beranda</a><button type="button" class="button button-light" data-open-editor="edit-settings">Pengaturan lengkap</button></div></div>
  </div>
  @include('admin.partials.dialog-start',['editorId'=>'edit-access','editorTitle'=>'Kunci akses data','editorDescription'=>'Buat atau ganti kunci akses bersama.'])
@@ -91,7 +91,7 @@
   @endif
  @else
   @php
-   $lists=['rumah'=>['Data nomor rumah','Data rincian hanya tersedia setelah akses diberikan.','Tambah data rumah','house',$houses], 'dokumen'=>['Dokumen penting','Berkas disimpan secara privat; format PDF, DOC(X), XLS(X), ZIP (maks. 20 MB).','Tambah dokumen','doc',$documents], 'akun'=>['Akun kepala dusun','Akun dusun dapat melihat data rumah dan mengunduh dengan kunci dokumen.','Buat akun dusun','user',$users]];
+   $lists=['rumah'=>['Data nomor rumah','Nomor rumah, kepala keluarga dan jabatan tampil untuk umum di beranda.','Tambah data rumah','house',$houses], 'dokumen'=>['Dokumen penting','Berkas disimpan secara privat; format PDF, DOC(X), XLS(X), ZIP (maks. 20 MB).','Tambah dokumen','doc',$documents], 'akun'=>['Akun kepala dusun','Akun dusun dapat masuk ke halaman dokumen dan mengunduh berkas.','Buat akun dusun','user',$users]];
    [$heading,$description,$createLabel,$kind,$items]=$lists[$tab];
    $createId='create-'.$kind;
   @endphp
