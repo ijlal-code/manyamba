@@ -10,3 +10,8 @@
 
 .house-search{flex-wrap:wrap;align-items:center;margin-bottom:20px}.house-search a{font-size:14px;color:var(--green)}
 @media(max-width:600px){#nomor-rumah table{min-width:0}#nomor-rumah th,#nomor-rumah td{padding:10px 6px;font-size:13px;overflow-wrap:anywhere}}#nomor-rumah .pagination a{color:var(--green)}
+
+/* Panah sorotan dibuat lebih jelas. */
+.hero .slide-nav{width:52px;height:52px;background:#fff;border-color:#fff;color:#0b2d21;box-shadow:0 6px 20px #00000059}
+.hero .slide-nav:hover{background:var(--gold);border-color:var(--gold)}
+@media(max-width:600px){.hero .slide-nav{width:42px;height:42px}}

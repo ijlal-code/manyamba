@@ -2,9 +2,10 @@
 <html lang="id">
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="description" content="Sumber informasi dan layanan Desa Manyamba">
+ @include('partials.meta', ['siteName'=>$settings['village_name'] ?? 'Desa Manyamba', 'title'=>($settings['village_name'] ?? 'Desa Manyamba').' — Website Resmi', 'description'=>'Website resmi '.($settings['village_name'] ?? 'Desa Manyamba').', Kabupaten '.($settings['kabupaten'] ?? 'Majene').': profil desa, layanan warga, potensi, dan data nomor rumah.'])
  <title>{{ $settings['village_name'] ?? 'Desa Manyamba' }} — Website Resmi</title>
- <link rel="stylesheet" href="{{ asset('css/home-original.css') }}">
+ <link rel="stylesheet" href="{{ asset('css/home-original.css') }}?v={{ filemtime(public_path('css/home-original.css')) }}">
+ <style>.brand-logo{width:42px;height:42px;border-radius:10px;flex:none}</style>
  @include('hidden-links')
  @isset($previewSection)
  @php
@@ -19,7 +20,7 @@
 <body>
 <a href="#konten" class="skip-link">Lewati ke konten</a>
 <nav class="top-nav" aria-label="Navigasi utama">
- <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">✿</span><span>{{ $settings['village_name'] ?? 'Desa Manyamba' }}<small>Kabupaten {{ $settings['kabupaten'] ?? 'Majene' }}</small></span></a>
+ <a class="brand" href="#top"><img class="brand-logo" src="{{ asset('images/logo-mark.png') }}" alt="" width="42" height="42"><span>{{ $settings['village_name'] ?? 'Desa Manyamba' }}<small>Kabupaten {{ $settings['kabupaten'] ?? 'Majene' }}</small></span></a>
  <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">☰</span></button>
  <div id="menu" class="menu">
   <a href="#top">Beranda</a><a href="#profil">Profil Desa</a><a href="#pemerintahan">Pemerintahan</a><a href="#layanan">Layanan</a><a href="#kesehatan">Kesehatan</a><a href="#potensi">Potensi</a><a href="#dokumentasi">Dokumentasi</a><a href="#nomor-rumah">Data Rumah</a><a href="#dokumen">Dokumen</a>

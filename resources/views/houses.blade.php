@@ -1,6 +1,7 @@
 @extends('layout') @section('title','Data Nomor Rumah — '.($settings['village_name'] ?? 'Desa Manyamba'))
 @push('styles')<link rel="stylesheet" href="{{ asset('css/house-search.css') }}">@endpush
 @push('scripts')<script src="{{ asset('js/house-search.js') }}" defer></script>@endpush
+@section('description','Cari nomor rumah warga berdasarkan nama, jabatan, atau nomor, dan unduh plat nomornya dalam PDF.')
 @section('content')
 <section class="workspace container">
  <div class="workspace-header"><div><h1>{{ $settings['rumah_heading'] ?? 'Data Nomor Rumah' }}</h1><p>Cari nama, jabatan, atau nomor rumah, lalu unduh plat nomor rumah dalam bentuk PDF untuk dicetak dan dipajang.</p></div>
