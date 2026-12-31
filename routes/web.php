@@ -14,7 +14,7 @@ Route::post('/akses-terbatas', [AccessController::class, 'grant'])->middleware('
 Route::post('/akses-terbatas/tutup', [AccessController::class, 'leave'])->name('access.leave');
 // Halaman nomor rumah dan unduhan plat PDF.
 Route::get('/data-rumah', [VillageController::class, 'houses'])->name('houses.index');
-Route::get('/data-rumah/pdf', [VillageController::class, 'allHousePdf'])->middleware('throttle:10,1')->name('houses.pdf.all');
+Route::get('/data-rumah/saran', [VillageController::class, 'houseSuggestions'])->middleware('throttle:120,1')->name('houses.suggest');
 Route::get('/data-rumah/{house}/pdf', [VillageController::class, 'housePdf'])->middleware('throttle:60,1')->name('houses.pdf');
 Route::middleware(SensitiveAccess::class)->group(function () {
  Route::get('/dokumen', [VillageController::class, 'documents'])->name('documents');
@@ -34,6 +34,8 @@ Route::middleware(['auth', 'can:manage-village'])->prefix('admin')->name('admin.
  Route::post('/card', [AdminController::class, 'saveCard'])->name('cards.create');
  Route::put('/card/{card}', [AdminController::class, 'saveCard'])->name('cards.update');
  Route::delete('/card/{card}', [AdminController::class, 'deleteCard'])->name('cards.delete');
+ Route::get('/rumah/pdf', [VillageController::class, 'allHousePdf'])->name('houses.pdf.all');
+ Route::delete('/rumah', [AdminController::class, 'deleteAllHouses'])->name('houses.delete-all');
  Route::post('/rumah', [AdminController::class, 'saveHouse'])->name('houses.create');
  Route::post('/rumah/impor', [AdminController::class, 'importHouses'])->name('houses.import');
  Route::put('/rumah/{house}', [AdminController::class, 'saveHouse'])->name('houses.update');

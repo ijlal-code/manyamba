@@ -13,15 +13,12 @@
 .section-current .section-preview iframe{width:200%;height:200%;transform:scale(.5)}@media(max-width:600px){.section-current .section-preview iframe{width:400%;height:400%;transform:scale(.25)}}
 .tile-delete{position:relative;z-index:2;align-self:flex-end}.tile-delete .danger{min-height:40px}.section-tile:target{border-color:#b17b19;box-shadow:0 0 0 3px #b17b1955}@media(max-width:600px){.tile-delete{grid-column:2;justify-self:start}}
 
-.confirm-dialog{width:min(400px,calc(100% - 32px));margin:auto;padding:24px;border:0;border-radius:14px;background:#fff;color:#1d3026;text-align:center;box-shadow:0 24px 80px #0a261c59}
-.confirm-dialog::backdrop{background:#0b241bc2}
-.confirm-icon{width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:#fdecea;color:#b3261e;font:700 24px/48px sans-serif}
-.confirm-dialog h2{margin:0 0 8px;font-size:1.25rem}.confirm-dialog p{margin:0 0 20px;line-height:1.55}
-.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.confirm-actions .button{min-height:44px;margin:0;justify-content:center}
-.confirm-actions .confirm-yes{background:#b3261e;border-color:#b3261e;color:#fff}
 .tile-actions{position:relative;z-index:2;display:flex;gap:8px;align-self:flex-end;align-items:center}
 .tile-actions .button{min-height:40px;margin:0;padding:8px 14px}
 .record-actions{display:flex;gap:8px;flex:none;align-items:center}.record-actions form{margin:0}
 .record-actions .danger{margin:0;min-height:44px}
 @media(max-width:600px){.tile-actions{grid-column:2;justify-self:start}}
+.record-actions,.tile-actions{gap:16px}
+.settings-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.settings-actions form{margin:0}
+.settings-actions .danger{margin:0;min-height:44px}
+@media(max-width:600px){.record{flex-wrap:wrap}.record-actions{margin-left:auto}}

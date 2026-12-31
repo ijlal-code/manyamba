@@ -1,0 +1,7 @@
+.data-panel{overflow:visible}
+[data-house-search]{position:relative}
+.suggestions{position:absolute;top:calc(100% + 6px);right:0;z-index:20;width:max(100%,280px);max-height:320px;overflow:auto;background:#fff;color:#1d3026;border:1px solid #d4e1d3;border-radius:10px;box-shadow:0 12px 32px #0a261c2e;padding:6px;text-align:left}
+.suggestions p,[data-empty-history] p{margin:6px 10px;font-size:.85rem;color:#5f6f66}
+[data-house-search] .suggestions button,[data-empty-history] button{display:block;width:100%;margin:0;padding:10px;border:0;border-radius:6px;background:none;color:#1d3026;text-align:left;font:inherit;cursor:pointer}
+[data-house-search] .suggestions button:hover,[data-house-search] .suggestions button:focus-visible,[data-empty-history] button:hover{background:#eef4ec}
+[data-house-search] .suggestions .suggestion-clear{color:#b3261e;font-size:.85rem}

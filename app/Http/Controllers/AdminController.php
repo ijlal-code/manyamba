@@ -118,6 +118,7 @@ class AdminController extends Controller {
   $result=$importer->import($r->file('spreadsheet'));
   return redirect()->route('admin.index',['tab'=>'rumah'])->with('status',"Impor selesai: {$result['imported']} data ditambahkan, {$result['skipped']} nomor yang sudah ada dilewati.");
  }
+ public function deleteAllHouses(){$total=\App\Models\House::query()->delete();return redirect()->route('admin.index',['tab'=>'rumah'])->with('status',$total.' data rumah dihapus.');}
  public function deleteHouse(House $house){$house->delete();return back()->with('status','Data rumah dihapus.');}
  public function saveDocument(Request $r, ?Document $document=null){$data=$this->validateAdmin($r,['title'=>'required|string|max:255','description'=>'nullable|string|max:3000','file'=>($document?'nullable':'required').'|file|mimes:pdf,doc,docx,xls,xlsx,zip|max:20480']);$document=$document??new Document;$old=$document->file_path;$document->title=$data['title'];$document->description=$data['description']??null;if($r->hasFile('file')){$document->file_path=$r->file('file')->store('protected-documents','local');$document->original_name=basename(str_replace('\\','/',$r->file('file')->getClientOriginalName()));}$document->save();if($old&&$old!==$document->file_path)Storage::disk('local')->delete($old);return redirect()->route('admin.index',['tab'=>'dokumen'])->with('status','Dokumen disimpan.');}
  public function deleteDocument(Document $document){Storage::disk('local')->delete($document->file_path);$document->delete();return back()->with('status','Dokumen dihapus.');}

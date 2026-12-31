@@ -1,7 +1,7 @@
 @extends('layout')
 @section('title','Dashboard Admin — Desa Manyamba')
 @push('styles')<link rel="stylesheet" href="{{ asset('css/admin-editor.css') }}">@endpush
-@push('scripts')<script src="{{ asset('js/confirm.js') }}" defer></script><script src="{{ asset('js/admin-editor.js') }}" defer></script>@endpush
+@push('scripts')<script src="{{ asset('js/vendor/sweetalert2.all.min.js') }}" defer></script><script src="{{ asset('js/confirm.js') }}" defer></script><script src="{{ asset('js/admin-editor.js') }}" defer></script>@endpush
 @section('content')
 @php
  $sectionMap = [
@@ -64,7 +64,7 @@
    <a class="back-link" href="{{ route('admin.index',['tab'=>'card']) }}">← Kembali ke semua bagian</a>
    <div class="section-banner"><div><span class="micro-label">BAGIAN BERANDA</span><h2>{{ $part[0] }}</h2><p>{{ $part[1] }}</p></div><a href="{{ route('home') }}#{{ match($section){'beranda'=>'top','jelajahi'=>'konten','rumah'=>'nomor-rumah','kontak'=>'konten',default=>$section} }}" target="_blank" rel="noopener" class="button button-light">Lihat di beranda</a></div>
    <figure class="section-current"><figcaption>Tampilan bagian ini sekarang</figcaption>@include('admin.partials.section-preview',['previewKey'=>$section,'previewTitle'=>$part[0]])</figure>
-   <div class="admin-panel section-settings"><div><h3>Judul & informasi bagian</h3><p>Atur teks yang tampil pada bagian ini.</p></div><button type="button" class="button button-light" data-open-editor="edit-section">Ubah informasi</button></div>
+   <div class="admin-panel section-settings"><div><h3>Judul & informasi bagian</h3><p>Atur teks yang tampil pada bagian ini.</p></div><div class="settings-actions"><button type="button" class="button button-light" data-open-editor="edit-section">Ubah informasi</button>@unless(in_array($section,['beranda','kontak'],true))<form method="post" action="{{ route('admin.sections.hide',$section) }}" data-confirm="Bagian ini tidak akan tampil di beranda. Anda bisa memulihkannya lagi." data-confirm-title="Hapus bagian?">@csrf @method('DELETE')<button type="submit" class="danger">Hapus bagian</button></form>@endunless</div></div>
    @include('admin.partials.dialog-start',['editorId'=>'edit-section','editorTitle'=>'Ubah '.$part[0],'editorDescription'=>'Perubahan akan tampil di beranda publik.'])
    @if($customByKey->has($section))
    <form method="post" action="{{ route('admin.sections.update',$section) }}" class="form-stack editor-form">@csrf @method('PUT')<input type="hidden" name="_editor" value="edit-section"><label>Judul bagian<input name="title" required maxlength="255" value="{{ old('_editor')==='edit-section' ? old('title') : $customByKey[$section]->title }}"></label><label>Pengantar (opsional)<textarea name="intro" rows="3" maxlength="3000">{{ old('_editor')==='edit-section' ? old('intro') : $customByKey[$section]->intro }}</textarea></label><button class="button button-dark">Simpan informasi</button></form>
@@ -91,11 +91,11 @@
   @endif
  @else
   @php
-   $lists=['rumah'=>['Data nomor rumah','Nomor rumah, kepala keluarga dan jabatan tampil untuk umum di beranda.','Tambah data rumah','house',$houses], 'dokumen'=>['Dokumen penting','Berkas disimpan secara privat; format PDF, DOC(X), XLS(X), ZIP (maks. 20 MB).','Tambah dokumen','doc',$documents], 'akun'=>['Akun kepala dusun','Akun dusun dapat masuk ke halaman dokumen dan mengunduh berkas.','Buat akun dusun','user',$users]];
+   $lists=['rumah'=>['Data nomor rumah','Nomor rumah, kepala keluarga dan jabatan tampil untuk umum di halaman data rumah.','Tambah data rumah','house',$houses], 'dokumen'=>['Dokumen penting','Berkas disimpan secara privat; format PDF, DOC(X), XLS(X), ZIP (maks. 20 MB).','Tambah dokumen','doc',$documents], 'akun'=>['Akun kepala dusun','Akun dusun dapat masuk ke halaman dokumen dan mengunduh berkas.','Buat akun dusun','user',$users]];
    [$heading,$description,$createLabel,$kind,$items]=$lists[$tab];
    $createId='create-'.$kind;
   @endphp
-  <div class="list-heading list-heading-top"><div><span class="micro-label">PENGELOLAAN DESA</span><h2>{{ $heading }}</h2><p>{{ $description }}</p></div><div class="panel-actions">@if($tab==='rumah')<a class="button button-light" href="{{ route('houses.pdf.all') }}">Unduh semua PDF</a><button type="button" class="button button-light" data-open-editor="import-house">Impor Excel</button>@endif<button type="button" class="button button-dark" data-open-editor="{{ $createId }}">{{ $createLabel }}</button></div></div>
+  <div class="list-heading list-heading-top"><div><span class="micro-label">PENGELOLAAN DESA</span><h2>{{ $heading }}</h2><p>{{ $description }}</p></div><div class="panel-actions">@if($tab==='rumah')<a class="button button-light" href="{{ route('admin.houses.pdf.all') }}">Unduh semua PDF</a>@if($items->total())<form method="post" action="{{ route('admin.houses.delete-all') }}" data-confirm="Seluruh data nomor rumah akan dihapus permanen dan tidak bisa dipulihkan." data-confirm-title="Hapus semua data rumah?" data-confirm-label="Ya, hapus semua">@csrf @method('DELETE')<button type="submit" class="danger">Hapus semua data</button></form>@endif<button type="button" class="button button-light" data-open-editor="import-house">Impor Excel</button>@endif<button type="button" class="button button-dark" data-open-editor="{{ $createId }}">{{ $createLabel }}</button></div></div>
   @if($tab==='rumah')
    @include('admin.partials.dialog-start',['editorId'=>'import-house','editorTitle'=>'Impor data rumah','editorDescription'=>'Tambahkan beberapa data sekaligus melalui Excel.'])
    <form class="form-stack editor-form" method="post" enctype="multipart/form-data" action="{{ route('admin.houses.import') }}">@csrf<input type="hidden" name="_editor" value="import-house">
@@ -112,7 +112,7 @@
   @include('admin.partials.dialog-end')
   <div class="record-list">@forelse($items as $item)
    @php $editorId='edit-'.$kind.'-'.$item->id; $title=match($kind){'house'=>$item->house_number,'doc'=>$item->title,'user'=>$item->name}; $subtitle=match($kind){'house'=>$item->head_name,'doc'=>$item->original_name,'user'=>$item->email}; @endphp
-   <article class="record"><div class="record-main"><span class="record-symbol" aria-hidden="true">{{ $kind==='house' ? 'R' : ($kind==='doc' ? 'D' : 'A') }}</span><div class="record-copy"><strong>{{ $title }}</strong><p>{{ $subtitle }}</p></div></div><button type="button" class="button button-light" data-open-editor="{{ $editorId }}">Ubah</button></article>
+   <article class="record"><div class="record-main"><span class="record-symbol" aria-hidden="true">{{ $kind==='house' ? 'R' : ($kind==='doc' ? 'D' : 'A') }}</span><div class="record-copy"><strong>{{ $title }}</strong><p>{{ $subtitle }}</p></div></div><div class="record-actions"><button type="button" class="button button-light" data-open-editor="{{ $editorId }}">Ubah</button><form method="post" action="{{ match($kind){'house'=>route('admin.houses.delete',$item),'doc'=>route('admin.documents.delete',$item),'user'=>route('admin.users.delete',$item)} }}" data-confirm="&quot;{{ $title }}&quot; akan dihapus. Tindakan ini tidak dapat dibatalkan." data-confirm-title="Hapus data?">@csrf @method('DELETE')<button type="submit" class="danger" aria-label="Hapus {{ $title }}">Hapus</button></form></div></article>
    @include('admin.partials.dialog-start',['editorId'=>$editorId,'editorTitle'=>'Ubah '.$heading,'editorDescription'=>$title])
    @include('admin.partials.'.$kind.'-form',['item'=>$item,'editorId'=>$editorId])
    <form class="delete-form" action="{{ match($kind){'house'=>route('admin.houses.delete',$item),'doc'=>route('admin.documents.delete',$item),'user'=>route('admin.users.delete',$item)} }}" method="post" data-confirm="Data ini akan dihapus. Tindakan ini tidak dapat dibatalkan." data-confirm-title="Hapus data?" data-confirm-label="Hapus">@csrf @method('DELETE')<button class="danger" type="submit">Hapus {{ $kind==='house' ? 'data rumah' : ($kind==='doc' ? 'dokumen' : 'akun') }}</button></form>

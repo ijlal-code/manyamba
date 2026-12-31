@@ -29,6 +29,10 @@ class VillageController extends Controller {
   $settings = VillageSetting::pluck('value','key');
   return view('houses', compact('settings','houses','cari'));
  }
+ public function houseSuggestions() {
+  $cari = $this->houseSearch();
+  return response()->json($cari === '' ? [] : $this->houseQuery($cari)->limit(8)->get()->map->only(['house_number','head_name','position']));
+ }
  public function housePdf(House $house) {
   return $this->platePdf([$house], 'nomor-rumah-'.(\Illuminate\Support\Str::slug($house->house_number) ?: $house->id).'.pdf');
  }
@@ -43,7 +47,7 @@ class VillageController extends Controller {
  }
  private function houseQuery(string $cari) {
   return House::select(['id','house_number','head_name','position'])
-   ->when($cari !== '', fn($query) => $query->where('head_name','like','%'.$cari.'%'))
+   ->when($cari !== '', fn($query) => $query->where(fn($q) => $q->where('head_name','like','%'.$cari.'%')->orWhere('position','like','%'.$cari.'%')->orWhere('house_number','like','%'.$cari.'%')))
    ->orderBy('house_number')->orderBy('id');
  }
  private function platePdf(iterable $houses, string $name) {
