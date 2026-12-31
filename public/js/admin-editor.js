@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('visibilitychange', refresh);
     keyForm.addEventListener('submit', async event => {
       event.preventDefault();
-      if (hasActive && !confirm('Buat kunci baru? Kunci bersama sebelumnya langsung tidak berlaku.')) return;
+      if (hasActive && !(await window.askConfirm({ title:'Buat kunci baru?', message:'Kunci bersama sebelumnya langsung tidak berlaku.', label:'Buat kunci' }))) return;
       button.disabled = true; message.textContent = 'Membuat kunci…';
       try {
         const response = await fetch(keyForm.action, { method:'POST', body:new FormData(keyForm), headers:{'Accept':'application/json','X-Requested-With':'XMLHttpRequest'}, cache:'no-store', credentials:'same-origin' });

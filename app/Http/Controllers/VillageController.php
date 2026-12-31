@@ -17,18 +17,40 @@ class VillageController extends Controller {
  private function homeData(): array {
   $settings = VillageSetting::pluck('value','key');
   $cards = Card::orderBy('position')->orderBy('id')->get()->groupBy('category');
-  // Data rumah tampil untuk umum; dokumen hanya jumlahnya.
-  $cari = request()->query('cari','');
-  $cari = is_string($cari) ? mb_substr(trim($cari), 0, 100) : '';
-  $houses = House::select(['id','house_number','head_name','position'])
-   ->when($cari !== '', fn($query) => $query->where('head_name','like','%'.$cari.'%'))
-   ->orderBy('house_number')->orderBy('id')
-   ->paginate(10, ['*'], 'hal_rumah')
-   ->appends($cari !== '' ? ['cari'=>$cari] : [])->fragment('nomor-rumah');
   $documentCount = Document::count();
   $hiddenSections = HomeSection::hiddenKeys();
   $customSections = HomeSection::custom()->where('is_hidden',false);
-  return compact('settings','cards','houses','cari','documentCount','hiddenSections','customSections');
+  return compact('settings','cards','documentCount','hiddenSections','customSections');
+ }
+ /** Halaman khusus nomor rumah; data ini tampil untuk umum, dokumen tidak. */
+ public function houses() {
+  $cari = $this->houseSearch();
+  $houses = $this->houseQuery($cari)->paginate(10, ['*'], 'hal_rumah')->appends($cari !== '' ? ['cari'=>$cari] : []);
+  $settings = VillageSetting::pluck('value','key');
+  return view('houses', compact('settings','houses','cari'));
+ }
+ public function housePdf(House $house) {
+  return $this->platePdf([$house], 'nomor-rumah-'.(\Illuminate\Support\Str::slug($house->house_number) ?: $house->id).'.pdf');
+ }
+ public function allHousePdf() {
+  $houses = $this->houseQuery($this->houseSearch())->get();
+  abort_if($houses->isEmpty(), 404);
+  return $this->platePdf($houses, 'nomor-rumah.pdf');
+ }
+ private function houseSearch(): string {
+  $cari = request()->query('cari','');
+  return is_string($cari) ? mb_substr(trim($cari), 0, 100) : '';
+ }
+ private function houseQuery(string $cari) {
+  return House::select(['id','house_number','head_name','position'])
+   ->when($cari !== '', fn($query) => $query->where('head_name','like','%'.$cari.'%'))
+   ->orderBy('house_number')->orderBy('id');
+ }
+ private function platePdf(iterable $houses, string $name) {
+  $settings = VillageSetting::pluck('value','key');
+  $district = 'Kecamatan '.($settings['kecamatan'] ?? 'Tammerodo Sendana').', Kabupaten '.($settings['kabupaten'] ?? 'Majene');
+  $pdf = (new \App\Services\HousePlatePdf)->render($houses, $settings['village_name'] ?? 'Desa Manyamba', $district);
+  return response($pdf, 200, ['Content-Type'=>'application/pdf','Content-Disposition'=>'attachment; filename="'.$name.'"','X-Content-Type-Options'=>'nosniff']);
  }
  public function image(Card $card) {
   abort_unless($card->image_path && Storage::disk('public')->exists($card->image_path),404);

@@ -12,8 +12,10 @@ Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::get('/akses-terbatas', [AccessController::class, 'form'])->name('access.form');
 Route::post('/akses-terbatas', [AccessController::class, 'grant'])->middleware('throttle:5,1')->name('access.grant');
 Route::post('/akses-terbatas/tutup', [AccessController::class, 'leave'])->name('access.leave');
-// Alamat lama data rumah diarahkan ke tabel di beranda.
-Route::get('/data-rumah', fn() => redirect(route('home').'#nomor-rumah'))->name('houses.index');
+// Halaman nomor rumah dan unduhan plat PDF.
+Route::get('/data-rumah', [VillageController::class, 'houses'])->name('houses.index');
+Route::get('/data-rumah/pdf', [VillageController::class, 'allHousePdf'])->middleware('throttle:10,1')->name('houses.pdf.all');
+Route::get('/data-rumah/{house}/pdf', [VillageController::class, 'housePdf'])->middleware('throttle:60,1')->name('houses.pdf');
 Route::middleware(SensitiveAccess::class)->group(function () {
  Route::get('/dokumen', [VillageController::class, 'documents'])->name('documents');
  Route::post('/dokumen/{document}/unduh', [VillageController::class, 'download'])->middleware('throttle:30,1')->name('documents.download');
