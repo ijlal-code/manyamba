@@ -1,0 +1,133 @@
+name: Deploy Desa Manyamba via SSH ke Namecheap
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-manyamba-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Siapkan vendor, rsync, dan migrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      # Tanpa SSH_APP_PATH file bisa tersalin ke folder aplikasi lain, jadi wajib diisi.
+      - name: Pastikan GitHub Secrets sudah diisi
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          SSH_APP_PATH: ${{ secrets.SSH_APP_PATH }}
+        run: |
+          for NAME in SSH_HOST SSH_USERNAME SSH_PASSWORD SSH_APP_PATH; do
+            if [ -z "${!NAME}" ]; then
+              echo "ERROR: GitHub Secret $NAME belum diisi."
+              exit 1
+            fi
+          done
+
+      - name: Ambil source terbaru dari GitHub
+        uses: actions/checkout@v4
+
+      # Samakan dengan versi PHP di cPanel (proyek ini butuh minimal 8.3).
+      - name: Siapkan PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, fileinfo, zip, pdo_mysql
+          tools: composer:v2
+
+      - name: Instal dependensi PHP (tanpa paket development)
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+      # Sinkronisasi hanya file yang berubah (tanpa --delete, menggunakan checksum)
+      - name: Sinkronisasi file via rsync (Incremental / Changed Only)
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '21098' }}
+          TARGET: ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
+          APP_DIR: ${{ secrets.SSH_APP_PATH }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y sshpass
+          sshpass -e rsync -avzc \
+            -e "ssh -o StrictHostKeyChecking=no -p $SSH_PORT" \
+            --rsync-path="mkdir -p '$APP_DIR' && rsync" \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='*.log' \
+            --exclude='.DS_Store' \
+            --exclude='.env*' \
+            --exclude='.phpactor.json' \
+            --exclude='.phpunit.result.cache' \
+            --exclude='.codex/' \
+            --exclude='.cursor/' \
+            --exclude='.idea/' \
+            --exclude='.nova/' \
+            --exclude='.phpunit.cache/' \
+            --exclude='.vscode/' \
+            --exclude='.zed/' \
+            --exclude='auth.json' \
+            --exclude='/node_modules/' \
+            --exclude='_ide_helper.php' \
+            --exclude='/public/fonts-manifest.dev.json' \
+            --exclude='/public/hot' \
+            --exclude='/public/storage' \
+            --exclude='/database/*.sqlite' \
+            --exclude='/storage/*.key' \
+            --exclude='/storage/pail/' \
+            --exclude='/storage/logs/' \
+            --exclude='/storage/framework/cache/' \
+            --exclude='/storage/framework/sessions/' \
+            --exclude='/storage/framework/views/' \
+            --exclude='/storage/app/' \
+            --exclude='/bootstrap/cache/' \
+            --exclude='Homestead.json' \
+            --exclude='Homestead.yaml' \
+            --exclude='Thumbs.db' \
+            --exclude='/tests/' \
+            --exclude='/AGENTS.md' \
+            --exclude='/CLAUDE.md' \
+            --exclude='/boost.json' \
+            ./ "$TARGET:$APP_DIR/"
+
+      - name: Siapkan folder, lalu jalankan migration pending
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          port: ${{ secrets.SSH_PORT || '21098' }}
+          command_timeout: 10m
+          script: |
+            set -e
+
+            APP_DIR="${{ secrets.SSH_APP_PATH }}"
+            PHP_BIN="${{ secrets.PHP_BIN || 'php' }}"
+
+            cd "$APP_DIR"
+            mkdir -p storage/app/private storage/app/public storage/logs \
+              storage/framework/cache/data storage/framework/sessions storage/framework/views \
+              bootstrap/cache
+
+            if [ ! -f .env ]; then
+              echo "ERROR: File .env belum ada di $APP_DIR."
+              echo "Buat .env di server (lihat panduan), lalu jalankan ulang workflow ini."
+              exit 1
+            fi
+
+            "$PHP_BIN" -r 'if (PHP_VERSION_ID < 80300) { fwrite(STDERR, "ERROR: PHP CLI " . PHP_VERSION . " terlalu lama. Isi secret PHP_BIN.\n"); exit(1); }'
+
+            # Cache lama bisa merujuk paket yang sudah tidak ada.
+            rm -f bootstrap/cache/*.php
+
+            "$PHP_BIN" artisan migrate --force --no-interaction
+            "$PHP_BIN" artisan optimize:clear

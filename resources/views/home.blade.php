@@ -41,6 +41,8 @@
   <div class="slide-content"><p class="hero-label">WEBSITE RESMI {{ strtoupper($settings['village_name'] ?? 'Desa Manyamba') }}</p><h1>{{ $slide[0] }}</h1><p class="hero-copy">{{ $settings['hero_text'] ?? 'Sumber informasi Desa Manyamba, Kecamatan Tammerodo Sendana, Kabupaten Majene.' }}</p><div class="hero-actions"><a href="#layanan">Layanan Warga</a><a href="#profil">Profil Desa</a></div></div>
  </div>
  @endforeach
+ <button type="button" class="slide-nav prev" aria-label="Foto sebelumnya">&#8249;</button>
+ <button type="button" class="slide-nav next" aria-label="Foto berikutnya">&#8250;</button>
  <div class="slide-dots" aria-label="Pilih slide"><button type="button" class="active" aria-label="Tampilkan slide 1" aria-pressed="true"></button><button type="button" aria-label="Tampilkan slide 2" aria-pressed="false"></button><button type="button" aria-label="Tampilkan slide 3" aria-pressed="false"></button></div>
 </header>
 <main id="konten">

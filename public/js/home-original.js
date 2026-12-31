@@ -22,6 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
  function stop() { window.clearInterval(timer); }
  function start() { stop(); if (!reducedMotion.matches && slides.length > 1) timer = window.setInterval(() => show(current + 1), 7000); }
  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+ document.querySelector('.slide-nav.prev')?.addEventListener('click', () => { show(current - 1); start(); });
+ document.querySelector('.slide-nav.next')?.addEventListener('click', () => { show(current + 1); start(); });
  const hero = document.querySelector('.hero');
  hero?.addEventListener('mouseenter', stop);
  hero?.addEventListener('mouseleave', start);
